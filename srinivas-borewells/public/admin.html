@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Login — Srinivas Borewells</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+
+<!-- ============ LOGIN VIEW ============ -->
+<section id="loginView" class="login-screen">
+  <form id="loginForm" class="login-card" novalidate>
+    <div class="login-brand">
+      <span class="brand-mark">SB</span>
+      <span class="brand-name">Srinivas<em>Borewells</em></span>
+    </div>
+    <h1>Staff login</h1>
+    <p class="login-sub">Sign in to view and manage incoming site requests.</p>
+
+    <div class="form-row">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required>
+    </div>
+    <div class="form-row">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign in</button>
+    <div class="login-error" id="loginError" role="alert"></div>
+
+    <p class="login-hint">First time here? Default login is <strong>admin</strong> / <strong>borewell2026</strong> — set via environment variables before deploying.</p>
+  </form>
+</section>
+
+<!-- ============ DASHBOARD VIEW ============ -->
+<section id="dashboardView" class="dashboard hidden">
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">SB</span>
+        <span class="brand-name">Srinivas<em>Borewells</em></span>
+      </a>
+      <div class="dash-header-right">
+        <span class="dash-user" id="dashUser"></span>
+        <button class="btn btn-ghost-dark" id="logoutBtn">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="dash-top">
+      <div>
+        <h1>Site requests</h1>
+        <p class="dash-sub">Every quote request submitted from the website lands here.</p>
+      </div>
+      <button class="btn btn-primary" id="refreshBtn">Refresh</button>
+    </div>
+
+    <div class="dash-stats" id="dashStats"></div>
+
+    <div class="dash-filters" id="dashFilters">
+      <button class="filter-pill is-active" data-status="all">All</button>
+      <button class="filter-pill" data-status="new">New</button>
+      <button class="filter-pill" data-status="contacted">Contacted</button>
+      <button class="filter-pill" data-status="quoted">Quoted</button>
+      <button class="filter-pill" data-status="scheduled">Scheduled</button>
+      <button class="filter-pill" data-status="completed">Completed</button>
+      <button class="filter-pill" data-status="lost">Lost</button>
+    </div>
+
+    <div class="leads-table-wrap">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th>Lead</th>
+            <th>Contact</th>
+            <th>Location</th>
+            <th>Service</th>
+            <th>Received</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="leadsBody">
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+      <div class="empty-state hidden" id="emptyState">
+        <p>No requests yet.</p>
+        <p class="empty-sub">New site survey requests from the homepage will show up here.</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<script src="/admin.js"></script>
+</body>
+</html>
